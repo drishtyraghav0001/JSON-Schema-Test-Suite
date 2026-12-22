@@ -122,6 +122,11 @@
                     "valid": false
                 },
                 {
+                    "description": "trailing single colon after '::' is invalid",
+                    "data": "1::2:",
+                    "valid": false
+                },
+                {
                     "description": "single set of double colons in the middle is valid",
                     "data": "1:d6::42",
                     "valid": true
@@ -174,6 +179,11 @@
                 {
                     "description": "no colons is invalid",
                     "data": "1",
+                    "valid": false
+                },
+                {
+                    "description": "empty string is invalid",
+                    "data": "",
                     "valid": false
                 },
                 {
@@ -232,6 +242,11 @@
                     "valid": false
                 },
                 {
+                    "description": "a plus sign in an embedded IPv4 octet is invalid",
+                    "data": "::1.2.3.+1",
+                    "valid": false
+                },
+                {
                     "description": "a bracketed address is invalid",
                     "data": "[::1]",
                     "valid": false
@@ -259,6 +274,11 @@
                 {
                     "description": "eight groups alongside '::' is invalid",
                     "data": "1:2:3:4:5:6:7:8::",
+                    "valid": false
+                },
+                {
+                    "description": "six groups and an embedded IPv4 alongside '::' is invalid",
+                    "data": "1:2:3:4:5:6::1.2.3.4",
                     "valid": false
                 },
                 {
